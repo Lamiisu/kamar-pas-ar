@@ -33,8 +33,10 @@ async function handle(req, res) {
   const entry = FILES[req.url.split('?')[0]];
   if (!entry) { res.writeHead(404).end('Tidak ada'); return; }
   const [file, type] = entry;
+  let body;
+  try { body = await readFile(join(root, file)); } catch { res.writeHead(404).end('Tidak ada'); return; }
   res.writeHead(200, { 'content-type': type.startsWith('text/') ? `${type}; charset=utf-8` : type, 'cache-control': 'no-store' });
-  res.end(await readFile(join(root, file)));
+  res.end(body);
 }
 
 createServer(handle).listen(Number(process.env.PORT) || 8080, '127.0.0.1', function () {
