@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>Uji baju</title>
+<style>body{margin:0;background:#8d8a84}canvas{width:100vw;display:block}</style>
+<canvas id="c" width="1500" height="1100"></canvas>
+<script type="module">
+import { buildBody, dummyPose } from '../body.js';
+import { GARMENTS, drawGarment } from '../garments.js';
+await (await import('../garments.js')).photosReady;
+const x = document.getElementById('c').getContext('2d');
+const only = new URLSearchParams(location.search).get('baju');
+GARMENTS.filter((g) => (only ? g.id === only : g.photo)).forEach((g, i) => {
+  const big = only ? 500 : 190;
+  const cx = only ? 750 : 250 + (i % 3) * 500;
+  const top = only ? 200 : 140 + Math.floor(i / 3) * 540;
+  drawGarment(x, buildBody(dummyPose(cx, top, big)), g);
+});
+// ukur waktu gambar per baju pada ukuran webcam
+window.timing = () => GARMENTS.map((g) => {
+  const body = buildBody(dummyPose(700, 250, 380));
+  drawGarment(x, body, g);
+  const t = performance.now();
+  for (let i = 0; i < 30; i++) drawGarment(x, body, g);
+  x.getImageData(700, 400, 1, 1);
+  return [g.id, +((performance.now() - t) / 30).toFixed(1)];
+});
+</script>

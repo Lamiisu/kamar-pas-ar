@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kamar Pas AR</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Work+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>KAMAR PAS</h1>
+    <p id="status" role="status">Pilih sumber gambar untuk mulai.</p>
+  </header>
+
+  <main>
+    <canvas id="stage" aria-label="Tampilan kamera dengan baju"></canvas>
+    <div id="start">
+      <p>Berdiri agak jauh sampai <b>bahu sampai pinggang</b> terlihat.</p>
+      <button id="btnCamera" class="big">Nyalakan kamera</button>
+      <label class="link">atau pakai foto<input id="file" type="file" accept="image/*" hidden></label>
+    </div>
+  </main>
+
+  <aside>
+    <div id="rail" role="radiogroup" aria-label="Pilih baju"></div>
+    <div class="tools">
+      <label class="fit">Ukuran
+        <input id="fit" type="range" min="0.8" max="1.3" step="0.01" value="1">
+      </label>
+      <button id="btnFlip" disabled>Balik kamera</button>
+      <button id="btnDots" aria-pressed="false">Titik badan</button>
+      <button id="btnShot" disabled>Simpan foto</button>
+      <button id="btnStop" disabled>Ganti sumber</button>
+    </div>
+  </aside>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

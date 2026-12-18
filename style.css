@@ -1,0 +1,105 @@
+:root {
+  --nila: #16213e;
+  --nila-tua: #0d1428;
+  --kapur: #f1ead8;
+  --karton: #c9a66b;
+  --benang: #d8452e;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100dvh;
+  background: var(--nila);
+  color: var(--kapur);
+  font: 400 15px/1.4 'Work Sans', system-ui, sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 8px 16px 6px;
+  border-bottom: 2px dashed var(--benang);
+}
+h1 { font: 900 30px/1 'Big Shoulders Display', Impact, sans-serif; letter-spacing: .04em; white-space: nowrap; }
+#status { font-size: 13px; opacity: .8; }
+
+main { position: relative; background: var(--nila-tua); overflow: hidden; }
+canvas { display: block; width: 100%; height: 100%; }
+#start {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+}
+#start[hidden] { display: none; }
+
+button, .link { font: 600 14px 'Work Sans', system-ui, sans-serif; cursor: pointer; }
+.big {
+  background: var(--benang);
+  color: var(--kapur);
+  border: 0;
+  padding: 14px 26px;
+  font: 900 22px 'Big Shoulders Display', Impact, sans-serif;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  box-shadow: 5px 5px 0 #000a;
+}
+.link { text-decoration: underline; text-underline-offset: 4px; }
+
+aside { background: var(--nila); }
+
+/* rel gantungan: tiap baju tergantung seperti label di toko jahit */
+#rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 12px 16px 8px;
+  background: linear-gradient(var(--karton), var(--karton)) 0 16px / 100% 4px no-repeat;
+}
+.tag {
+  position: relative;
+  flex: 0 0 116px;
+  margin-top: 12px;
+  padding: 6px 6px 8px;
+  background: var(--kapur);
+  color: var(--nila-tua);
+  border: 0;
+  border-radius: 2px;
+  clip-path: polygon(14% 0, 86% 0, 100% 10%, 100% 100%, 0 100%, 0 10%);
+  transition: transform .15s ease;
+}
+.tag:first-child { margin-left: auto; }
+.tag:last-child { margin-right: auto; }
+.tag canvas { width: 100%; height: 80px; filter: drop-shadow(0 1px 2px #0007); }
+#rail { scrollbar-width: thin; scrollbar-color: var(--karton) transparent; }
+.tag b { display: block; font: 700 17px/1.05 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; }
+.tag small { display: block; font-size: 10.5px; opacity: .7; }
+.tag[aria-checked="true"] { background: var(--karton); transform: translateY(-6px) rotate(-2deg); }
+.tag:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--benang); outline-offset: -3px; }
+
+.tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 6px 12px 12px; }
+.tools button {
+  background: transparent;
+  color: var(--kapur);
+  border: 1.5px solid #f1ead866;
+  padding: 7px 12px;
+}
+.tools button[aria-pressed="true"] { background: var(--kapur); color: var(--nila); }
+.tools button:disabled { opacity: .35; cursor: default; }
+.fit { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+input[type="range"] { accent-color: var(--benang); width: 130px; }
+
+@media (max-height: 560px) {
+  .tag canvas { display: none; }
+  header { padding-block: 4px; }
+  h1 { font-size: 22px; }
+}
