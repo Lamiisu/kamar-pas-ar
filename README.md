@@ -2,6 +2,8 @@
 
 Coba baju virtual: badan dideteksi dengan MediaPipe Pose, lalu baju ditempel mengikuti bahu, badan, dan lengan.
 
+Coba versi web: https://lamiisu.github.io/kamar-pas-ar/
+
 Video pembuatan versi Unity: [video/kamar-pas-unity.mp4](video/kamar-pas-unity.mp4)
 
 | Folder | Isi |
